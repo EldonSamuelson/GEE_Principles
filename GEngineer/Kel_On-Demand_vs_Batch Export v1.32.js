@@ -18,11 +18,12 @@ var era5 = ee.ImageCollection("ECMWF/ERA5_LAND/HOURLY"),
     Stiffkey = ee.FeatureCollection("projects/ee-seamus-noncomm/assets/PERSIST/Stiffkey_Glaven"),
     Glaven = ee.FeatureCollection("projects/ee-seamus-noncomm/assets/PERSIST/Glaven"),
     NotranskjaWS = ee.FeatureCollection("users/SeamusWOD/Shapefiles/INCA/Dissolved/INCA_Notranskja_WS_Dissolved"),
-    Notranskja = ee.FeatureCollection("projects/ee-seamus-noncomm/assets/PERSIST/Notranskja");
+    Notranskja = ee.FeatureCollection("projects/ee-seamus-noncomm/assets/PERSIST/Notranskja"),
+    Dranse = ee.FeatureCollection("projects/ee-seamus-noncomm/assets/PERSIST/Dranse");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // v1.32
 // Source: Kel Markert (GEE)
-// Modified by Séamus O'D 16/10/2025
+// Modified by Séamus O'D 04/05/2026
 
 // Load in basin collection
 // Can use features from GEE or imported assets
@@ -39,13 +40,14 @@ var WYL = Wye_Lower; // C_ID 8 (Wye)
 var SFG = Stiffkey;  // C_ID 9, also used for Glaven (C_ID 10)
 var GLV = Glaven; //C_ID 10 (Currently under testing)
 // EU
-var CRK = Notranskja; //Cerknica, C_ID 11
+var CRK = Notranskja; //C_ID 11 (Cerknica, Slovenia)
+var DRS = Dranse; //C_ID12 (Montigny, Switzerland)
 
 // Shapefiles NEED to have all required columns (selectors) to function. 
 // Currently it cannot convert Kelvin to Celsius as the .subtract breaks the script when 
 // a shapefile doesn't have those columns
 
-var Catchment = CRK;
+var Catchment = DRS;
 
 // set the scale to run the reduction
 // this is set at the imerg scale
